@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Placeholder image for project 1">
-  <rect width="800" height="500" fill="#ece6dd"/>
-  <rect x="40" y="40" width="720" height="420" fill="none" stroke="#b9ad9c" stroke-width="4" stroke-dasharray="16 12"/>
-  <text x="400" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#6b5f50">Project 1</text>
-  <text x="400" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#8a7d6c">Replace with a screenshot or photo</text>
+  <defs>
+    <pattern id="d" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="4" fill="#0d2c7a" opacity="0.18"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="#eef2fb"/>
+  <rect width="800" height="500" fill="url(#d)"/>
+  <rect x="250" y="175" width="300" height="150" fill="#ffffff"/>
+  <text x="400" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="40" fill="#0d2c7a">Project 1</text>
+  <text x="400" y="290" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#4a5a85">Replace with a screenshot</text>
 </svg>

@@ -31,7 +31,9 @@
 
     <!-- ===== Hero / About ===== -->
     <section class="hero" id="top">
+      <div class="halftone halftone-hero" aria-hidden="true"></div>
       <div class="container hero-inner">
+        <div class="hero-text">
         <p class="placeholder-note">Placeholder: your title and intro below are guesses. Replace them.</p>
         <p class="eyebrow">Portfolio</p>
         <h1>Hi, I'm Alanna Santiago.</h1>
@@ -40,6 +42,13 @@
         <div class="hero-actions">
           <a class="button" href="#projects">See my work</a>
           <a class="button button-ghost" href="#contact">Get in touch</a>
+        </div>
+        </div>
+        <!-- Decorative blue block with dots. To show a photo of yourself instead,
+             put e.g. images/me.jpg in the repo and add <img src="images/me.jpg" alt="Alanna Santiago"> inside .hero-photo. -->
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-photo"><span class="placeholder-note">Placeholder: your photo could go here</span></div>
+          <div class="hero-block"></div>
         </div>
       </div>
     </section>
@@ -182,5 +191,9 @@
       <p>&copy; 2026 Alanna Santiago</p>
     </div>
   </footer>
+
+  <!-- Navy dot cluster that follows the mouse (desktop only). -->
+  <div class="cursor-dots" aria-hidden="true"></div>
+  <script src="cursor.js" defer></script>
 </body>
 </html>
