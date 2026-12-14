@@ -5,8 +5,10 @@
 (function () {
   var COLOR = '#0d2c7a';   // dot color
   var SPACING = 24;        // distance between dots, in px
-  var RADIUS = 230;        // how far from the pointer dots appear, in px
-  var MAX_DOT = 7;         // radius of the biggest dot (right under the pointer)
+  // Big cluster over the top (hero) section, small one everywhere else so links stay easy to see.
+  var BIG = { radius: 230, dot: 7 };   // radius = how far from the pointer dots appear (px), dot = biggest dot size
+  var SMALL = { radius: 80, dot: 3.5 };
+  var RADIUS = BIG.radius, MAX_DOT = BIG.dot; // current values, eased between BIG and SMALL
   var STAGGER = 260;       // ms between the center dot and the outermost dots popping in
   var FADE = 0.9;          // how fast dots shrink after the pointer leaves (lower = faster)
 
@@ -43,8 +45,19 @@
     if (!started) start();
   }
 
+  var hero = document.querySelector('.hero');
+  function overHero() {
+    if (!hero || !inside) return false;
+    var b = hero.getBoundingClientRect();
+    return px >= b.left && px <= b.right && py >= b.top && py <= b.bottom;
+  }
+
   function frame(now) {
     var w = window.innerWidth, h = window.innerHeight;
+    var want = overHero() ? BIG : SMALL;
+    var ease = calm ? 1 : 0.12;
+    RADIUS += (want.radius - RADIUS) * ease;
+    MAX_DOT += (want.dot - MAX_DOT) * ease;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = COLOR;
     var off = SPACING / 2;
