@@ -1,30 +1,41 @@
 // Makes the navy dot cluster (.cursor-dots) glide after the mouse pointer.
-// It only runs on devices with a mouse, and stays off for people who ask for reduced motion.
+// It turns itself on the first time a real mouse moves, so it stays hidden on phones and tablets.
+// If the visitor's computer asks for reduced motion, the dots still follow, just without the glide.
 (function () {
   var dots = document.querySelector('.cursor-dots');
   if (!dots) return;
-  var hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!hasMouse || calm) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var x = 0, y = 0, tx = 0, ty = 0, started = false;
+  var x = 0, y = 0, tx = 0, ty = 0, running = false;
 
-  document.addEventListener('mousemove', function (e) {
+  function onMove(e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return; // ignore touch and pen
     tx = e.clientX; ty = e.clientY;
-    if (!started) { x = tx; y = ty; started = true; requestAnimationFrame(tick); }
     dots.classList.add('is-visible');
-  });
-  document.addEventListener('mouseleave', function () { dots.classList.remove('is-visible'); });
+    if (calm) { place(tx, ty); return; }
+    if (!running) { x = tx; y = ty; running = true; requestAnimationFrame(tick); }
+  }
 
-  // Grow a little over links and buttons.
-  document.addEventListener('mouseover', function (e) {
-    dots.classList.toggle('is-hovering', !!e.target.closest('a, button'));
-  });
+  function place(px, py) {
+    dots.style.transform = 'translate(' + px + 'px, ' + py + 'px)';
+  }
 
   function tick() {
     x += (tx - x) * 0.18;   // lower = lazier follow
     y += (ty - y) * 0.18;
-    dots.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+    place(x, y);
     requestAnimationFrame(tick);
   }
+
+  if (window.PointerEvent) {
+    document.addEventListener('pointermove', onMove);
+  } else {
+    document.addEventListener('mousemove', onMove);
+  }
+  document.documentElement.addEventListener('mouseleave', function () { dots.classList.remove('is-visible'); });
+
+  // Grow a little over links and buttons.
+  document.addEventListener('mouseover', function (e) {
+    dots.classList.toggle('is-hovering', !!(e.target.closest && e.target.closest('a, button')));
+  });
 })();
