@@ -6,9 +6,11 @@
   var COLOR = '#0d2c7a';   // dot color
   var SPACING = 24;        // distance between dots, in px
   // Big cluster over the top (hero) section, small one everywhere else so links stay easy to see.
-  var BIG = { radius: 230, dot: 7 };   // radius = how far from the pointer dots appear (px), dot = biggest dot size
-  var SMALL = { radius: 80, dot: 3.5 };
-  var RADIUS = BIG.radius, MAX_DOT = BIG.dot; // current values, eased between BIG and SMALL
+  // radius = how far from the pointer dots appear (px), dot = biggest dot size,
+  // falloff = how quickly dots shrink toward the edge (higher = smaller edge dots).
+  var BIG = { radius: 230, dot: 7, falloff: 1.4 };
+  var SMALL = { radius: 80, dot: 5.5, falloff: 0.6 };
+  var RADIUS = BIG.radius, MAX_DOT = BIG.dot, FALLOFF = BIG.falloff; // current values, eased between BIG and SMALL
   var STAGGER = 260;       // ms between the center dot and the outermost dots popping in
   var FADE = 0.9;          // how fast dots shrink after the pointer leaves (lower = faster)
 
@@ -58,6 +60,7 @@
     var ease = calm ? 1 : 0.12;
     RADIUS += (want.radius - RADIUS) * ease;
     MAX_DOT += (want.dot - MAX_DOT) * ease;
+    FALLOFF += (want.falloff - FALLOFF) * ease;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = COLOR;
     var off = SPACING / 2;
@@ -69,7 +72,7 @@
         var target = 0;
         if (dist < RADIUS) {
           var t = 1 - dist / RADIUS;
-          target = MAX_DOT * Math.pow(t, 1.4);
+          target = MAX_DOT * Math.pow(t, FALLOFF);
           // Give each dot a pop-in time based on its distance, plus a little jitter.
           if (!d.popAt) d.popAt = now + (dist / RADIUS) * STAGGER + Math.random() * 70;
           if (now < d.popAt) target = d.size; // not its turn yet: hold
