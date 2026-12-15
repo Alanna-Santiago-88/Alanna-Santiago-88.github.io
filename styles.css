@@ -64,7 +64,10 @@ h3 { font-size: 1.3rem; letter-spacing: -0.015em; }
 
 p { margin: 0 0 1em; }
 
-.container { width: min(1140px, 100% - 2.5rem); margin-inline: auto; }
+.container {
+  width: min(1140px, 100% - 2.5rem); margin-inline: auto;
+  position: relative; z-index: 2; /* content sits above the cursor dots (z-index 1), section backgrounds sit below them */
+}
 
 .skip-link {
   position: absolute; left: -999px; top: 0;
@@ -254,7 +257,7 @@ p { margin: 0 0 1em; }
 
 /* ===== Navy dots that pop up around the mouse (drawn by cursor.js) ===== */
 .cursor-dots {
-  position: fixed; top: 0; left: 0; z-index: 30;
+  position: fixed; top: 0; left: 0; z-index: 1; /* behind text and cards, in front of section backgrounds */
   pointer-events: none;
   opacity: 0.85;
 }
