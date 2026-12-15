@@ -19,7 +19,8 @@
   canvas.className = 'cursor-dots';
   canvas.setAttribute('aria-hidden', 'true');
   var ctx = canvas.getContext('2d');
-  var started = false, px = -9999, py = -9999, inside = false;
+  var started = false, px = -9999, py = -9999, inside = false, overClickable = false;
+  var CLICKABLE = 'a, button, input, select, textarea, label, summary, [role="button"]';
   var cols = 0, rows = 0, dots = [], dpr = 1;
 
   function resize() {
@@ -44,6 +45,8 @@
   function onMove(e) {
     if (e.pointerType && e.pointerType !== 'mouse') return; // ignore touch and pen
     px = e.clientX; py = e.clientY; inside = true;
+    // Hide all the dots while the pointer is over something you can click.
+    overClickable = !!(e.target && e.target.closest && e.target.closest(CLICKABLE));
     if (!started) start();
   }
 
@@ -68,7 +71,7 @@
       for (var c = 0; c < cols; c++) {
         var d = dots[r * cols + c];
         var x = off + c * SPACING, y = off + r * SPACING;
-        var dist = inside ? Math.hypot(x - px, y - py) : Infinity;
+        var dist = (inside && !overClickable) ? Math.hypot(x - px, y - py) : Infinity;
         var target = 0;
         if (dist < RADIUS) {
           var t = 1 - dist / RADIUS;
@@ -87,7 +90,7 @@
           d.size += d.vel;
         } else {
           d.vel = 0;
-          d.size = Math.max(target, d.size * FADE);
+          d.size = Math.max(target, d.size * (overClickable ? 0.7 : FADE)); // vanish faster over links
         }
         if (d.size > 0.35) {
           ctx.beginPath();
